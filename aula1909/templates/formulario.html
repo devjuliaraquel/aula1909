@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+    <h1>Formulario de Cadastro</h1>
+    <p>tente enviar o formulário com dados invalidos para ver a validação do navegador e ação</p>
+    { %with messages = get_flashed_messages(with_categories=true)% }
+        { % if messages %}
+            { % for category, message in messages %}
+                <div class="Flash" {{category}}>{{ message}}</div>
+            { %endfor % }
+        { % endif % }
+    { % endwith %}
+    <form action="/formulario" method="POST" novalidate>
+        <div class="form-group">
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" required minlength="3" placeholder="">
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder=" ">
+        </div>
+        <div class="form-group">
+            <label for="cep">CEP(formato 00000-000)</label>
+            <input tpe="text" id="cep" name="cep" required pattern="\d{5}- d{5}" title="'digite o cep" placeholder="">
+        </div>
+        <button type="submit">Cadastrar</button>
+    </form>
+</body>
+</html>
